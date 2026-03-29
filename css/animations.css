@@ -1,0 +1,151 @@
+/* ============================================================
+   animations.css — アニメーション定義
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   フェードインアップ（カード・コンテンツ）
+   ---------------------------------------------------------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.88); }
+  70%  { transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ----------------------------------------------------------
+   ビュー表示時のアニメーション
+   ---------------------------------------------------------- */
+.view.active {
+  animation: fadeIn 0.2s ease both;
+}
+
+/* ----------------------------------------------------------
+   階層カードのエントランス
+   ---------------------------------------------------------- */
+.hierarchy-card {
+  animation: fadeInUp 0.25s ease both;
+}
+
+.hierarchy-card:nth-child(1) { animation-delay: 0.0s; }
+.hierarchy-card:nth-child(2) { animation-delay: 0.04s; }
+.hierarchy-card:nth-child(3) { animation-delay: 0.08s; }
+.hierarchy-card:nth-child(4) { animation-delay: 0.12s; }
+.hierarchy-card:nth-child(5) { animation-delay: 0.16s; }
+.hierarchy-card:nth-child(n+6) { animation-delay: 0.2s; }
+
+/* ----------------------------------------------------------
+   セッションカードのエントランス
+   ---------------------------------------------------------- */
+.session-card {
+  animation: fadeInUp 0.2s ease both;
+}
+
+.session-card:nth-child(1) { animation-delay: 0.0s; }
+.session-card:nth-child(2) { animation-delay: 0.04s; }
+.session-card:nth-child(3) { animation-delay: 0.08s; }
+.session-card:nth-child(n+4) { animation-delay: 0.12s; }
+
+/* ----------------------------------------------------------
+   統計カード
+   ---------------------------------------------------------- */
+.stat-card {
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.05s; }
+.stat-card:nth-child(2) { animation-delay: 0.1s; }
+.stat-card:nth-child(3) { animation-delay: 0.15s; }
+
+/* ----------------------------------------------------------
+   カレンダーグリッド
+   ---------------------------------------------------------- */
+.cal-day {
+  animation: popIn 0.2s ease both;
+}
+
+/* ----------------------------------------------------------
+   空状態
+   ---------------------------------------------------------- */
+.empty-state {
+  animation: fadeInUp 0.3s ease both;
+}
+
+/* ----------------------------------------------------------
+   モーダルオーバーレイのフェード
+   ---------------------------------------------------------- */
+.modal-overlay:not(.hidden) {
+  animation: fadeIn 0.2s ease both;
+}
+
+/* ----------------------------------------------------------
+   スクロール時のリビール（IntersectionObserver連携）
+   ---------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ----------------------------------------------------------
+   SUDSスライダー値変化時のパルス
+   ---------------------------------------------------------- */
+@keyframes valuePulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.suds-value-pulse {
+  animation: valuePulse 0.2s ease;
+}
+
+/* ----------------------------------------------------------
+   ボタン押下のリップル効果
+   ---------------------------------------------------------- */
+.btn-primary:active,
+.btn-outline:active,
+.btn-danger:active {
+  transition: transform 0.08s ease;
+}
+
+/* ----------------------------------------------------------
+   ローディングスピナー（インポート等）
+   ---------------------------------------------------------- */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--primary);
+  border-radius: var(--radius-full);
+  animation: spin 0.6s linear infinite;
+  display: inline-block;
+}

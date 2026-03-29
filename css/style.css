@@ -1,0 +1,452 @@
+/* ============================================================
+   style.css — デザイントークン・リセット・レイアウト
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   デザイントークン
+   ---------------------------------------------------------- */
+:root {
+  /* カラー */
+  --primary:        #6366f1;
+  --primary-light:  #818cf8;
+  --primary-dark:   #4f46e5;
+  --bg-base:        #0f0f1a;
+  --bg-card:        #1a1a2e;
+  --bg-alt:         #13131f;
+  --bg-elevated:    #212138;
+  --text-primary:   #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
+  --border:         rgba(255, 255, 255, 0.08);
+  --border-strong:  rgba(255, 255, 255, 0.15);
+  --success:        #10b981;
+  --danger:         #f43f5e;
+  --warning:        #f59e0b;
+
+  /* SUDSカラースケール */
+  --suds-0:    #10b981;
+  --suds-low:  #34d399;
+  --suds-mid:  #f59e0b;
+  --suds-high: #f97316;
+  --suds-peak: #ef4444;
+
+  /* タイポグラフィ */
+  --font-ja: system-ui, -apple-system, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+             'Noto Sans JP', 'Yu Gothic UI', sans-serif;
+  --font-size-xs:   11px;
+  --font-size-sm:   13px;
+  --font-size-base: 15px;
+  --font-size-md:   17px;
+  --font-size-lg:   20px;
+  --font-size-xl:   24px;
+  --font-size-2xl:  30px;
+
+  /* スペーシング */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+
+  /* ボーダー半径 */
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   20px;
+  --radius-full: 9999px;
+
+  /* シャドウ */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+
+  /* トランジション */
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* レイアウト */
+  --bottom-nav-height: 64px;
+  --sidebar-width: 240px;
+  --content-max-width: 640px;
+  --fab-size: 56px;
+}
+
+/* ----------------------------------------------------------
+   リセット & ベース
+   ---------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--font-size-base);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-ja);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: var(--font-ja);
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input, select, textarea {
+  font-family: var(--font-ja);
+  font-size: var(--font-size-base);
+}
+
+ul { list-style: none; }
+
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.hidden { display: none !important; }
+
+/* ----------------------------------------------------------
+   レイアウト（モバイルファースト）
+   ---------------------------------------------------------- */
+
+/* サイドバーナビ — モバイルでは非表示 */
+.sidebar-nav {
+  display: none;
+}
+
+/* メインコンテンツ — ボトムナビ分パディング */
+.main-content {
+  padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + var(--space-4));
+}
+
+/* ビューセクション */
+.view {
+  display: none;
+  min-height: 100vh;
+}
+
+.view.active {
+  display: block;
+}
+
+.view-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg-base);
+  border-bottom: 1px solid var(--border);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(15, 15, 26, 0.92);
+}
+
+.view-title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.view-body {
+  padding: var(--space-5);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+
+.view-description {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--primary);
+}
+
+/* ----------------------------------------------------------
+   サイドバーナビ（デスクトップ ≥ 720px）
+   ---------------------------------------------------------- */
+@media (min-width: 720px) {
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--bg-card);
+    border-right: 1px solid var(--border);
+    padding: var(--space-6) var(--space-4);
+    z-index: 100;
+  }
+
+  .sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .logo-icon { font-size: 24px; }
+  .logo-text {
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .sidebar-links .nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    transition: background var(--transition), color var(--transition);
+  }
+
+  .sidebar-links .nav-link .nav-icon { font-size: 18px; }
+
+  .sidebar-links .nav-link:hover {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+
+  .sidebar-links .nav-link.active {
+    background: rgba(99, 102, 241, 0.15);
+    color: var(--primary-light);
+  }
+
+  /* メインコンテンツをサイドバー分ずらす */
+  .main-content {
+    margin-left: var(--sidebar-width);
+    padding-bottom: var(--space-10);
+  }
+
+  /* ボトムナビを非表示 */
+  .bottom-nav { display: none; }
+}
+
+/* ----------------------------------------------------------
+   ボトムナビゲーション
+   ---------------------------------------------------------- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(26, 26, 46, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 50;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: var(--space-1) var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  min-width: 48px;
+  transition: color var(--transition);
+}
+
+.bottom-nav-item svg {
+  width: 22px;
+  height: 22px;
+}
+
+.bottom-nav-item.active {
+  color: var(--primary-light);
+}
+
+/* FABボタン */
+.bottom-nav-fab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fab-size);
+  height: var(--fab-size);
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border-radius: var(--radius-full);
+  color: white;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.5);
+  transition: transform var(--transition), box-shadow var(--transition);
+  margin-bottom: 8px;
+}
+
+.bottom-nav-fab svg {
+  width: 24px;
+  height: 24px;
+}
+
+.bottom-nav-fab:active {
+  transform: scale(0.92);
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.4);
+}
+
+.bottom-nav-fab.active {
+  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+}
+
+/* ----------------------------------------------------------
+   空状態
+   ---------------------------------------------------------- */
+.empty-state {
+  text-align: center;
+  padding: var(--space-10) var(--space-5);
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: var(--space-4);
+}
+
+.empty-title {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.empty-desc {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+  margin-bottom: var(--space-6);
+}
+
+/* ----------------------------------------------------------
+   アイコンボタン
+   ---------------------------------------------------------- */
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  transition: background var(--transition);
+}
+
+.btn-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-icon:hover { background: var(--bg-elevated); }
+.btn-icon:active { transform: scale(0.92); }
+
+/* ----------------------------------------------------------
+   ボタン類
+   ---------------------------------------------------------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.btn-primary:hover { opacity: 0.9; }
+.btn-primary:active { transform: scale(0.97); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  transition: background var(--transition), color var(--transition);
+}
+
+.btn-outline:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(244, 63, 94, 0.15);
+  color: var(--danger);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  transition: background var(--transition);
+}
+
+.btn-danger:hover { background: rgba(244, 63, 94, 0.25); }
+
+.btn-full { width: 100%; }
+
+/* ----------------------------------------------------------
+   アプリバージョン表示
+   ---------------------------------------------------------- */
+.app-version {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  margin-top: var(--space-8);
+}
